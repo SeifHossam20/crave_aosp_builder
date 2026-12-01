@@ -25,6 +25,7 @@ on:
           - 'LineageOS 20.0'
           - 'LineageOS 22.1'
           - 'LineageOS 23.2'
+          - 'LineageOS 24.0'
           - 'DerpFest 14.0'
           - 'CipherOS 14'
           - 'PixelOS 15'
@@ -164,6 +165,14 @@ jobs:
           export PROJECTFOLDER="/crave-devspaces/Lineage23"
           export PROJECTID="99"
           export REPO_INIT="repo init -u https://github.com/accupara/los23.2.git -b lineage-23.2 --git-lfs --depth=1"
+        ;;
+        "LineageOS 24.0")
+          # Crave has no dedicated LOS 24 project yet, so we reuse the closest
+          # cousin (LOS 23 / project ID 99) and re-init from the official
+          # LineageOS manifest inside the build command.
+          export PROJECTFOLDER="/crave-devspaces/Lineage24"
+          export PROJECTID="99"
+          export REPO_INIT="repo init -u https://github.com/LineageOS/android.git -b lineage-24.0 --git-lfs --depth=1"
         ;;
         "CipherOS 14")
           export PROJECTFOLDER="/crave-devspaces/Cipher14"
@@ -403,7 +412,7 @@ jobs:
           echo "Symlinking devspace folder"
           mkdir -p devspace
           sudo mkdir -p /crave-devspaces
-          sudo ln -sf ${pwd}/devspace /crave-devspaces
+          sudo ln -sf ${PWD}/devspace /crave-devspaces
           sudo chmod 777 /crave-devspaces
         else
           echo "We are already running in devspace... Skipping Symlinks"
