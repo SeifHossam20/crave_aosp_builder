@@ -161,6 +161,22 @@ This workflow displays your local manifests by default. To disable this, create 
 ### Clean Build
 - Uses fresh Base Project sources without any of your changes(use only for testing/debugging)
 
+### LineageOS 24.0 (Android 17)
+- Crave does not have a dedicated LineageOS 24 project yet. This option uses the closest cousin project (LineageOS 23.2, project ID 99) and re-inits from the official LineageOS manifest (`lineage-24.0`) inside the build. Nothing else in the workflow changes.
+- For `even` (RMX3195) with the 6.6 kernel use these workflow inputs:
+  - Base Project: `LineageOS 24.0`
+  - Repo init Command: leave the default
+  - Removals: leave empty
+  - Local Manifest: `https://github.com/SeifHossam20/even_manifest`
+  - Local Manifest Branch: `lineage-24.0-6.6` (or `lineage-24.0` for the stock 4.19 kernel)
+  - Device Name: `even`
+  - Product Name: `lineage_even`
+  - Build Command: `mka bacon`
+  - Build Type: `userdebug`
+  - Clean Build: `no`
+- The kernel has KernelSU hooks, but the generated boot.img ramdisk is plain LineageOS. Patch the built boot.img with KernelSU manager after the build if root is needed.
+- If the build fails because of the JDK/toolchain in the inherited LOS 23 image, set a `CUSTOM_YAML` secret with a newer `image:` for the `LOS 23` project.
+
 ## Known Issues
 - You Tell Me :)
 ## Extra Info
