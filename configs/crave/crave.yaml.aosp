@@ -13,6 +13,10 @@ LOS 21:
   ignoreClientHostname: true
 LOS 22:
   ignoreClientHostname: true
+LOS 23:
+  ignoreClientHostname: true
+LOS 24:
+  ignoreClientHostname: true
 PixelOS:
   ignoreClientHostname: true
 Rising OS:
